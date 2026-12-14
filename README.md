@@ -33,7 +33,7 @@ Synced identically across all 6 harnesses via [`shared/skills/`](shared/skills/)
 - **`setup-23pass`** — Verify MCP OAuth 2.1 connectivity (`whoami`), inspect workspace plan/quotas, and guide sign-in or scope upgrades.
 - **`onboard-site`** — Inspect a repository's routes, run live `precheck_domain` DNS/stack discovery, onboard a website in `monitor` mode with selective `protected_routes` and safe `bypass_paths`, and verify DNS/SSL readiness.
 - **`integrate-23pass-sdk`** — Generate and wire `PASS23_SECRET_KEY` 23Pass SDK & `X-23Pass-Verified` identity middleware (Express, Next.js, WordPress, Nginx, AWS CloudFormation, Terraform ALB, Cloudflared) strictly using environment variables.
-- **`audit-route-protection`** — Review Monitor Mode impact digests (`get_monitor_summary`), audit logs (`query_audit_logs`), and route policies before safely cutting over to `enforce` mode.
+- **`audit-route-protection`** — Verify live SDK wiring (`check_site_integration`), review Monitor Mode impact digests (`get_monitor_summary`), audit logs (`query_audit_logs`), and route policies before safely cutting over to `enforce` mode.
 - **`23pass-support`** — Grounded agentic support & troubleshooting backed by `search_23pass_docs`, `get_plans_and_pricing`, `get_site`, and `query_audit_logs` (architecture, AU ID + SMS + Passkey verification, APP privacy, PQC ML-DSA-87, pricing/MAVUs, and gateway diagnostics).
 
 ## Development & Validation

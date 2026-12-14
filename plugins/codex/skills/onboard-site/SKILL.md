@@ -23,7 +23,9 @@ Use this skill when the user wants to protect a website, app, API, or subdomain 
    - Set a tenant-owned `fallback_url` and `fallback_label` when the user has a customer support or existing-account fallback channel.
 5. **Install the official SDK**:
    - Call `get_sdk_quickstart(hostname, language=<detected>)` and follow `integrate-23pass-sdk` to install via the project's package manager and configure `PASS23_SITE_KEY` + `PASS23_SECRET_KEY` via environment variables.
-6. **Before cutting over to `enforce`**: run `get_monitor_summary(hostname)` and confirm with the user before calling `update_site(hostname, mode="enforce")`.
+6. **Verify live wiring after deploy**:
+   - Call `check_site_integration(hostname)` to confirm passive SDK telemetry (`GET /api/v1/policy`, `GET /api/v1/sdk/check`, `POST /api/v1/verify`) and run the HMAC-SHA256 signed probe on `GET /__23pass/callback` (works even in Monitor Mode).
+7. **Before cutting over to `enforce`**: run `check_site_integration(hostname)` and `get_monitor_summary(hostname)` and confirm with the user before calling `update_site(hostname, mode="enforce")`.
 
 ## Safety
 

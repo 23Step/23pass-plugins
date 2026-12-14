@@ -23,8 +23,10 @@ Use this skill when the user wants to integrate 23Pass into a website, web app, 
 4. **Keep secrets strictly out of git**:
    - Document `PASS23_SITE_KEY=<pk_live_...>` and `PASS23_SECRET_KEY=` (empty placeholder) in `.env.example`.
    - Instruct the user to copy `PASS23_SECRET_KEY` from the Dashboard **Quick Start** tab into their secret manager or deployment env vars.
-5. **Add automated tests**:
+5. **Add automated tests & verify live wiring**:
    - Verify unverified requests receive `302` / `401`, valid tokens pass once, and replayed one-time tokens are rejected.
+   - Ensure `/__23pass/callback` is reachable through your framework router/matcher (e.g. Next.js `config.matcher`).
+   - Once deployed, call `check_site_integration(hostname)` (or open the Dashboard **Status** tab at `/admin?tab=status`) to verify policy sync telemetry and the HMAC-SHA256 signed probe proof.
 
 ## Safety
 

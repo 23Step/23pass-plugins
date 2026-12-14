@@ -11,6 +11,7 @@ Use this skill when reviewing a protected site's traffic impact, tuning `protect
 
 1. **Progressive disclosure inspection**:
    - Call `get_site(hostname)` to review current `mode`, `route_strategy`, `gate_policy`, `protected_routes`, `bypass_paths`, `ip_allowlist`, `session_ttl_days`, `block_au_vpns`, `allow_verified_bots`, and `fail_open`.
+   - Call `check_site_integration(hostname)` to inspect live SDK telemetry (`GET /api/v1/policy`, `GET /api/v1/sdk/check`, `POST /api/v1/verify`) and run the HMAC-SHA256 signed callback & route enforcement probe.
    - Call `get_monitor_summary(hostname)` to inspect Monitor Mode would-gate volume, top countries/ASNs, and cutover readiness.
    - Call `query_audit_logs(hostname, limit=50)` to inspect concrete recent decisions (`sdk_token_verified`, `sdk_domestic_fastpath`, `sdk_monitor_would_gate`, `enforce_redirect`, `enforce_json_401`, `monitor_would_gate`).
 2. **Check for common misconfigurations**:
