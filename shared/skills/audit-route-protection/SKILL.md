@@ -1,0 +1,29 @@
+---
+name: audit-route-protection
+description: Audit 23Pass Monitor Mode impact digests, privacy-preserving audit logs, and selective route rules to tune bypass paths and safely cut over from monitor to enforce mode.
+---
+
+# Audit Route Protection & Monitor Cutover
+
+Use this skill when reviewing a protected site's traffic impact, tuning `protected_routes` or `bypass_paths`, investigating blocked/redirected requests, or preparing to switch from `monitor` to `enforce`.
+
+## Workflow
+
+1. **Progressive disclosure inspection**:
+   - Call `get_site(hostname)` to review current `mode`, `route_strategy`, `gate_policy`, `protected_routes`, `bypass_paths`, `ip_allowlist`, `session_ttl_days`, `block_au_vpns`, `allow_verified_bots`, and `fail_open`.
+   - Call `get_monitor_summary(hostname)` to inspect Monitor Mode would-gate volume, top countries/ASNs, and cutover readiness.
+   - Call `query_audit_logs(hostname, limit=50)` to inspect concrete recent decisions (`sdk_token_verified`, `sdk_domestic_fastpath`, `sdk_monitor_would_gate`, `enforce_redirect`, `enforce_json_401`, `monitor_would_gate`).
+2. **Check for common misconfigurations**:
+   - **Broken API/XHR redirects**: ensure `POST`/`PUT`/`DELETE` API routes use `unauth_action: "json_401"` (or `"auto"`) rather than `"redirect"`.
+   - **Blocked webhooks or crawlers**: ensure webhook callbacks (`/api/webhooks/*`) and health probes (`/health`) are in `bypass_paths`, and `allow_verified_bots: true` is enabled on public-facing marketing sites.
+   - **Over-broad gating**: verify whether `route_strategy: "protect_listed"` with targeted prefixes (`/admin/*`, `/portal/*`, `/checkout/*`) gives better UX than `protect_all`.
+   - **Admin portal lock-down**: confirm sensitive `/admin/*` rules override `gate_policy: "all_traffic"` even when the site default is `"foreign_only"`.
+   - **Path canonicalization note**: 23Pass SDKs normalize percent-encoding, `//`, `\`, and `/..` before route matching, so focus rules on canonical paths.
+3. **Apply agreed updates**:
+   - Present proposed rule changes and Monitor Mode risk summary to the user.
+   - Apply approved updates via `update_site(...)` — connected Route Guard middleware picks up the updated policy automatically via `GET /api/v1/policy` (`ETag`) within 60 seconds.
+
+## Safety
+
+- Never flip a live site from `monitor` to `enforce`, or delete a site via `delete_site`, without explicit user confirmation.
+- Remember `delete_site` permanently deletes the site and revokes its `site_key` / `secret_key` and requires exact `confirm_hostname` matching.

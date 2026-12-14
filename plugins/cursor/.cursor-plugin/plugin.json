@@ -1,0 +1,28 @@
+{
+  "name": "23pass",
+  "displayName": "23Pass",
+  "version": "1.0.0",
+  "description": "Manage 23Pass zero-DNS Australian identity sites, selective route policies, Route Guard & Action Widget SDK quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
+  "author": {
+    "name": "23Pass",
+    "email": "support@23pass.com.au",
+    "url": "https://23pass.com.au"
+  },
+  "homepage": "https://23pass.com.au",
+  "repository": "https://github.com/23Step/23pass-plugins",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "23pass",
+    "mcp",
+    "oauth2",
+    "identity",
+    "australia",
+    "security",
+    "edge-gateway",
+    "post-quantum"
+  ],
+  "mcpServers": "mcp.json",
+  "skills": "skills/",
+  "rules": "rules/"
+}

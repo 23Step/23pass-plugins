@@ -1,0 +1,38 @@
+{
+  "name": "23pass",
+  "owner": {
+    "name": "23Pass",
+    "email": "support@23pass.com.au",
+    "url": "https://23pass.com.au"
+  },
+  "metadata": {
+    "description": "Official 23Pass pure-MCP plugin and agentic support skills for GitHub Copilot CLI (zero hooks, zero local binaries).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "23pass",
+      "source": "./plugins/copilot",
+      "description": "Manage 23Pass zero-DNS Australian identity sites, selective route policies, Route Guard & Action Widget SDK quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
+      "version": "1.0.0",
+      "author": {
+        "name": "23Pass",
+        "url": "https://23pass.com.au"
+      },
+      "homepage": "https://23pass.com.au",
+      "repository": "https://github.com/23Step/23pass-plugins",
+      "license": "MIT",
+      "keywords": [
+        "23pass",
+        "copilot",
+        "copilot-cli",
+        "mcp",
+        "oauth2",
+        "identity",
+        "australia",
+        "security",
+        "edge-gateway"
+      ]
+    }
+  ]
+}

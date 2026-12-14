@@ -1,0 +1,20 @@
+{
+  "name": "23pass",
+  "owner": {
+    "name": "23Pass",
+    "email": "support@23pass.com.au",
+    "url": "https://23pass.com.au"
+  },
+  "metadata": {
+    "description": "Official 23Pass pure-MCP plugin and agentic support skills for Cursor (zero hooks, zero local binaries).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "23pass",
+      "source": "./plugins/cursor",
+      "description": "Manage 23Pass zero-DNS Australian identity sites, selective route policies, Route Guard & Action Widget SDK quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
+      "version": "1.0.0"
+    }
+  ]
+}

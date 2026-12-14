@@ -1,0 +1,32 @@
+---
+name: onboard-site
+description: End-to-end zero-DNS onboarding for a website on 23Pass — inspect repo routes, discover public links, configure selective route protection in Monitor Mode, and install the official Route Guard or Action Widget SDK via package manager.
+---
+
+# Onboard a Website to 23Pass
+
+Use this skill when the user wants to protect a website, app, API, or subdomain with 23Pass (zero DNS changes required).
+
+## Workflow
+
+1. **Verify workspace context** with `whoami` and `list_sites` so you know the organization's plan limits and whether the hostname is already onboarded.
+2. **Inspect the user's codebase (when available)** to discover:
+   - High-value routes to protect selectively (e.g. `/admin/*`, `/portal/*`, `/checkout/*`, `POST /api/*`, `/apply`).
+   - Machine-to-machine or public paths that **must** stay in `bypass_paths` (e.g. `/api/webhooks/*`, `/health`, `/robots.txt`, `/.well-known/*`).
+   - Language, framework, and package manager (`npm`/`pnpm`/`yarn`/`bun`, `pip`/`uv`, `composer`, `go`, `bundle`, `dotnet`, `maven`/`gradle`, WordPress).
+3. **Run read-only site discovery** via `precheck_domain(hostname, discover_site=true)` to inspect public links and suggested routes.
+4. **Create the site safely in Monitor Mode** using `create_site`:
+   - Start with `mode: "monitor"` so zero live traffic is disrupted while the SDK and route rules are validated.
+   - Prefer `route_strategy: "protect_listed"` with explicit `protected_routes` and method-aware `unauth_action` (`"auto"`, `"redirect"` for GET pages, `"json_401"` for POST/XHR APIs).
+   - Use `gate_policy: "foreign_only"` for Australian residential fast-path, or `"all_traffic"` (Vault mode) on strict staff/admin portals (per-route overrides supported).
+   - Choose `session_ttl_days` (default `30` days with instant geo-jump revocation, or `0` for action-only).
+   - Set a tenant-owned `fallback_url` and `fallback_label` when the user has a customer support or existing-account fallback channel.
+5. **Install the official SDK**:
+   - Call `get_sdk_quickstart(hostname, language=<detected>)` and follow `integrate-23pass-sdk` to install via the project's package manager and configure `PASS23_SITE_KEY` + `PASS23_SECRET_KEY` via environment variables.
+6. **Before cutting over to `enforce`**: run `get_monitor_summary(hostname)` and confirm with the user before calling `update_site(hostname, mode="enforce")`.
+
+## Safety
+
+- Always start new production hostnames in `monitor` mode unless the user explicitly asks for immediate `enforce`.
+- Never put payment/SaaS webhook endpoints in `protected_routes` without confirming — include them in `bypass_paths`.
+- Never commit literal `PASS23_SECRET_KEY` (`sk_live_...`) values into source files.
