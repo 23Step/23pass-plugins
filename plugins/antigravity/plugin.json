@@ -1,8 +1,8 @@
 {
   "name": "23pass",
   "displayName": "23Pass",
-  "version": "2.0.0",
-  "description": "Manage 23Pass zero-DNS Australian identity sites, selective route policies, Route Guard & Action Widget SDK quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
+  "version": "2.1.0",
+  "description": "Manage 23Pass zero-DNS Australian identity websites, 23Pass Login (Continue with 23Pass OIDC + PKCE), OIDC 3FA apps, selective route policies, SDK & proxy sidecar quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "23Pass",
@@ -11,8 +11,8 @@
   "homepage": "https://23pass.com.au",
   "repository": "https://github.com/23Step/23pass-plugins",
   "suggestedPrompts": [
-    "Inspect my 23Pass workspace sites and show Monitor Mode readiness",
-    "Onboard this project's domain and sensitive routes to 23Pass in Monitor Mode",
-    "Install and wire the 23Pass Route Guard middleware or Action Widget into this repo using environment variables"
+    "Inspect my 23Pass workspace sites, 23Pass Login apps, and Monitor Mode readiness",
+    "Create a 23Pass Login (Continue with 23Pass) app and wire OIDC + PKCE into this repo",
+    "Onboard this project's domain and wire 23Pass Route Guard, 23pass-authd, or Action Widget using env vars"
   ]
 }

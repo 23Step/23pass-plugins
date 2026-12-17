@@ -9,4 +9,4 @@ Connects Claude Code to `https://mcp.23pass.com.au/mcp` via Streamable HTTP and 
 /plugin install 23pass@23pass
 ```
 
-Then run `/mcp auth 23pass` to sign in with your Google Workspace or Microsoft Entra ID 23Pass Dashboard account.
+Then run `/mcp auth 23pass` to sign in with **23Pass Login** (1-Tap Passkey / AU SMS) or your organization's Enterprise SSO (Google Workspace, Microsoft Entra ID, Okta, or SAML 2.0).

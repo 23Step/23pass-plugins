@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "23pass",
-  "version": "1.0.0",
-  "description": "Manage 23Pass zero-DNS Australian identity sites, selective route policies, Route Guard & Action Widget SDK quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
+  "version": "2.1.0",
+  "description": "Manage 23Pass zero-DNS Australian identity websites, 23Pass Login (Continue with 23Pass OIDC + PKCE), OIDC 3FA apps, selective route policies, SDK & proxy sidecar quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
   "author": {
     "name": "23Pass",
     "url": "https://23pass.com.au"
@@ -20,8 +20,8 @@
       },
       "interface": {
         "displayName": "23Pass",
-        "shortDescription": "Onboard, configure, verify, and support 23Pass zero-DNS Australian identity SDK sites via OAuth 2.1 MCP.",
-        "longDescription": "Connect OpenAI Codex to your 23Pass workspace over Streamable HTTP MCP with OAuth 2.1 to onboard websites in Monitor Mode, configure selective route protection, wire PASS23_SECRET_KEY middleware safely, inspect Monitor Mode impact & audit logs, and answer grounded privacy, PQC, and pricing questions.",
+        "shortDescription": "Manage 23Pass Login (OIDC + PKCE), OIDC 3FA, and zero-DNS Australian website protection SDKs via OAuth 2.1 MCP.",
+        "longDescription": "Connect OpenAI Codex to your 23Pass workspace over Streamable HTTP MCP with OAuth 2.1 to create and wire 23Pass Login (Continue with 23Pass) and OIDC 3FA apps, onboard websites in Monitor Mode, configure selective route protection & Strict Mode, wire official SDKs safely using env vars, inspect Monitor Mode impact & audit logs, and answer grounded privacy, age-check, PQC, Verify/Vault, and flat-rate pricing questions.",
         "developerName": "23Pass",
         "category": "Security",
         "capabilities": [
@@ -31,13 +31,13 @@
         "websiteURL": "https://23pass.com.au",
         "privacyPolicyURL": "https://23pass.com.au/faq#privacy",
         "termsOfServiceURL": "https://23pass.com.au/faq#terms",
-        "brandColor": "#F38020",
+        "brandColor": "#F47B25",
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png",
         "defaultPrompt": [
-          "Inspect my 23Pass workspace sites and highlight any pending DNS, SSL, or 23Pass SDK steps.",
-          "Precheck this project's domain and onboard its sensitive routes to 23Pass in Monitor Mode.",
-          "Generate and wire 23Pass 23Pass SDK middleware into this codebase using environment variables."
+          "Inspect my 23Pass workspace sites, 23Pass Login apps, and Monitor Mode readiness.",
+          "Create a 23Pass Login (Continue with 23Pass) app and wire OIDC + PKCE into this project.",
+          "Onboard this project's domain and wire official 23Pass Route Guard middleware using environment variables."
         ]
       }
     }

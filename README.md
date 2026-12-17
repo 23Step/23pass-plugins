@@ -1,6 +1,6 @@
 # 23Pass Official Agent Plugins & Skills (`23pass-plugins`)
 
-Official pure-MCP extensions and agentic support skills for **[23Pass](https://23pass.com.au)** — the zero-DNS Australian identity SDK — across **Claude Code**, **GitHub Copilot CLI**, **Cursor**, **OpenAI Codex**, **Gemini CLI**, and **Antigravity**.
+Official pure-MCP extensions and agentic support skills for **[23Pass](https://23pass.com.au)** — zero-DNS Australian identity SDKs, **23Pass Login** (`"Continue with 23Pass"` OIDC + PKCE), **OIDC 3FA Provider**, **23Pass Verify**, and **23Pass Vault** — across **Claude Code**, **GitHub Copilot CLI**, **Cursor**, **OpenAI Codex**, **Gemini CLI**, and **Antigravity**.
 
 This bundle ships zero lifecycle hooks and zero local binaries. Every supported coding agent connects directly over Streamable HTTP to `https://mcp.23pass.com.au/mcp` using **native MCP OAuth 2.1** (RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata on `https://app.23pass.com.au`, mandatory PKCE `S256`, RFC 8707 audience binding, Client ID Metadata Documents, and constrained RFC 7591 Dynamic Client Registration).
 
@@ -19,7 +19,7 @@ This bundle ships zero lifecycle hooks and zero local binaries. Every supported 
 
 1. Install the `23pass` plugin for your agent harness.
 2. Click **Sign in / Authenticate** (or run `/mcp auth 23pass`).
-3. Sign in with your **Google Workspace** or **Microsoft Entra ID** 23Pass Dashboard account and approve the requested scopes (`sites:read`, `sites:write`, `dns:write`, `team:read`, `team:write`, `support:read`).
+3. Sign in with **23Pass Login** (1-Tap Passkey / AU SMS) or your organization's Enterprise SSO (Google Workspace, Microsoft Entra ID, Okta, or SAML 2.0) and approve the requested scopes (`sites:read`, `sites:write`, `team:read`, `team:write`, `support:read`).
 4. Short-lived 1-hour access tokens rotate automatically using 30-day refresh tokens with replay-family revocation. Revoke any connected agent session anytime via `DELETE /api/admin/oauth/sessions/:familyId` or the 23Pass Dashboard.
 
 ### Local Sandbox Testing
@@ -30,11 +30,12 @@ When running `npm run dev:sandbox` locally (`http://localhost:8788`), point your
 
 Synced identically across all 6 harnesses via [`shared/skills/`](shared/skills/):
 
-- **`setup-23pass`** — Verify MCP OAuth 2.1 connectivity (`whoami`), inspect workspace plan/quotas, and guide sign-in or scope upgrades.
-- **`onboard-site`** — Inspect a repository's routes, run live `precheck_domain` DNS/stack discovery, onboard a website in `monitor` mode with selective `protected_routes` and safe `bypass_paths`, and verify DNS/SSL readiness.
-- **`integrate-23pass-sdk`** — Generate and wire `PASS23_SECRET_KEY` 23Pass SDK & `X-23Pass-Verified` identity middleware (Express, Next.js, WordPress, Nginx, AWS CloudFormation, Terraform ALB, Cloudflared) strictly using environment variables.
+- **`setup-23pass`** — Verify MCP OAuth 2.1 connectivity (`whoami`), inspect workspace plan/sites/Login apps, and guide sign-in or scope upgrades.
+- **`integrate-23pass-login`** — Create and integrate **23Pass Login** (`"Continue with 23Pass"` OIDC + PKCE `S256`) and **Native OIDC 3FA Provider** apps (`list_oidc_clients`, `create_oidc_client`, `get_login_quickstart`) across Auth.js/NextAuth, `@23pass/node`, `@23pass/js`, `pass23` Python, `23pass-guard` WordPress, and enterprise IdPs (Entra ID EAM, Okta, Auth0, Cognito, Clerk, Cloudflare Access, Tailscale, Keycloak).
+- **`onboard-site`** — Inspect a repository's routes, run `precheck_domain` discovery, onboard a website in `monitor` mode with selective `protected_routes`, Strict Mode / AU Fast-Path, and safe `bypass_paths` (zero DNS changes), and install the official SDK.
+- **`integrate-23pass-sdk`** — Install and wire official 23Pass Route Guard middleware (`@23pass/node`, `pass23`, `23pass-guard`), `23pass-authd` proxy sidecar (NGINX/Traefik/Caddy/Envoy), native iOS/Android system-browser flows, or Action Widget (`@23pass/js` / `auth.23pass.com/sdk.js`) reading `PASS23_SECRET_KEY` strictly from environment variables.
 - **`audit-route-protection`** — Verify live SDK wiring (`check_site_integration`), review Monitor Mode impact digests (`get_monitor_summary`), audit logs (`query_audit_logs`), and route policies before safely cutting over to `enforce` mode.
-- **`23pass-support`** — Grounded agentic support & troubleshooting backed by `search_23pass_docs`, `get_plans_and_pricing`, `get_site`, and `query_audit_logs` (architecture, AU ID + SMS + Passkey verification, APP privacy, PQC ML-DSA-87, pricing/MAVUs, and gateway diagnostics).
+- **`23pass-support`** — Grounded agentic support & troubleshooting backed by `search_23pass_docs`, `get_plans_and_pricing`, `get_site`, `list_oidc_clients`, and `query_audit_logs` (Website Protection, 23Pass Login, OIDC 3FA, Verify, Vault, age checks 18+, APP privacy, PQC `ML-DSA-87`, flat-rate unlimited-checks pricing, and live diagnostics).
 
 ## Development & Validation
 
