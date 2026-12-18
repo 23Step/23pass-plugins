@@ -18,15 +18,15 @@ Use this skill when the user wants to add programmable Australian identity verif
      - Optional `return_url` (HTTPS redirect after completion), `webhook_url` (public HTTPS endpoint for signed events), `client_reference_id`, and optional future AU Government DVS roadmap hook (`dvs_mode: "off" | "if_available"` — note `"required"` returns `422 dvs_not_yet_enabled` until the Regulated Enterprise DVS add-on is enabled).
 3. **Wire backend session creation & signed webhook verification**:
    - **Node.js / TypeScript (`@23pass/node` >= 2.4.0):**
-     - Call `createIdentitySession({ secretKey: process.env.PASS23_SECRET_KEY!, type, return_url, webhook_url, client_reference_id })` on your backend.
-     - Verify `X-23Pass-Signature` (`t=<unix>,v1=<hex>` HMAC-SHA256) on your raw unparsed webhook request body using `verify23PassWebhookSignature({ rawBody, signatureHeader, webhookSecret: process.env.PASS23_IDENTITY_WEBHOOK_SECRET! })`.
+     - Call `createIdentitySession({ secretKey: process.env.PASS23_SECRET_KEY!, type, returnUrl, webhookUrl, clientReferenceId })` on your backend (defaults to `https://app.23pass.com.au`).
+     - Verify `X-23Pass-Signature` (`t=<unix>,v1=<hex>` HMAC-SHA256) on your raw unparsed webhook request body using `verify23PassWebhookSignature({ rawBody, signatureHeader, webhookSecret: process.env.PASS23_IDENTITY_WEBHOOK_SECRET! })`, then `JSON.parse(rawBody)` when `verified.valid` is true (`event.type === "identity.session.verified"`).
      - Retrieve full Verification Reports (including any 15-minute ephemeral `disclosed_claims` for `kyb_verified`+ workspaces) via authenticated `getIdentitySession()`, or purge early via `redactIdentitySession()`.
    - **Python (`pass23` >= 2.3.0):**
-     - Use `create_identity_session(...)`, `get_identity_session(...)`, `cancel_identity_session(...)`, `redact_identity_session(...)`, and `verify_webhook_signature(raw_body=..., signature_header=..., webhook_secret=...)`.
+     - Use `create_identity_session(...)`, `get_identity_session(...)`, `cancel_identity_session(...)`, `redact_identity_session(...)`, and unpack the tuple `ok, reason = verify_webhook_signature(raw_body, signature_header, webhook_secret)` before parsing `json.loads(raw_body)`.
    - **REST API (any language):**
-     - `POST https://auth.23pass.com/api/v1/identity/sessions` with `Authorization: Bearer $PASS23_SECRET_KEY` (`sk_live_...` — Verify/Vault scoped keys `sk_verify_...`/`sk_vault_...` are rejected).
+     - `POST https://app.23pass.com.au/api/v1/identity/sessions` with `Authorization: Bearer $PASS23_SECRET_KEY` (`sk_live_...` — Verify/Vault scoped keys `sk_verify_...`/`sk_vault_...` are rejected).
 4. **Launch the hosted or embedded modal verification flow**:
-   - **Browser / SPA (`@23pass/js` >= 2.2.0):** Pass the backend-returned `{ sessionId: session.id, clientSecret: session.client_secret }` to `verifyIdentityWith23Pass({ sessionId, clientSecret, mode: 'modal' })` (auto-falls back to redirect if popups are blocked), or redirect directly to `session.url` (`https://auth.23pass.com/id/ids_...`).
+   - **Browser / SPA (`@23pass/js` >= 2.2.0):** Pass the backend-returned `{ sessionId: session.id, clientSecret: session.client_secret }` to `verifyIdentityWith23Pass({ sessionId, clientSecret })` (opens a centered popup modal and auto-falls back to full-page redirect if popups are blocked via `fallbackRedirect`, default `true`), or redirect directly to `session.url` (`https://auth.23pass.com/id/ids_...`).
    - Returning 23Pass Australians complete verification in 1 tap via Passkey reuse across the network.
 
 ## Safety
