@@ -18,10 +18,11 @@ class Test23PassPlugins(unittest.TestCase):
         self.assertEqual(proc.returncode, 0, f"Validation failed:\n{proc.stdout}\n{proc.stderr}")
         self.assertIn("all 6 pure-MCP plugins (23pass) validated cleanly", proc.stdout)
 
-    def test_all_six_agentic_support_skills_present_everywhere(self) -> None:
+    def test_all_seven_agentic_support_skills_present_everywhere(self) -> None:
         expected_skills = {
             "23pass-support",
             "audit-route-protection",
+            "integrate-23pass-identity",
             "integrate-23pass-login",
             "integrate-23pass-sdk",
             "onboard-site",

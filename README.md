@@ -1,6 +1,6 @@
 # 23Pass Official Agent Plugins & Skills (`23pass-plugins`)
 
-Official pure-MCP extensions and agentic support skills for **[23Pass](https://23pass.com.au)** — zero-DNS Australian identity SDKs, **23Pass Login** (`"Continue with 23Pass"` OIDC + PKCE), **OIDC 3FA Provider**, **23Pass Verify**, and **23Pass Vault** — across **Claude Code**, **GitHub Copilot CLI**, **Cursor**, **OpenAI Codex**, **Gemini CLI**, and **Antigravity**.
+Official pure-MCP extensions and agentic support skills for **[23Pass](https://23pass.com.au)** — **23Pass Identity** (Stripe-Identity-style AU Verification Sessions & Webhooks), zero-DNS Australian identity SDKs, **23Pass Login** (`"Continue with 23Pass"` OIDC + PKCE), **OIDC 3FA Provider**, **23Pass Verify**, and **23Pass Vault** — across **Claude Code**, **GitHub Copilot CLI**, **Cursor**, **OpenAI Codex**, **Gemini CLI**, and **Antigravity**.
 
 This bundle ships zero lifecycle hooks and zero local binaries. Every supported coding agent connects directly over Streamable HTTP to `https://mcp.23pass.com.au/mcp` using **native MCP OAuth 2.1** (RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata on `https://app.23pass.com.au`, mandatory PKCE `S256`, RFC 8707 audience binding, Client ID Metadata Documents, and constrained RFC 7591 Dynamic Client Registration).
 
@@ -30,7 +30,8 @@ When running `npm run dev:sandbox` locally (`http://localhost:8788`), point your
 
 Synced identically across all 6 harnesses via [`shared/skills/`](shared/skills/):
 
-- **`setup-23pass`** — Verify MCP OAuth 2.1 connectivity (`whoami`), inspect workspace plan/sites/Login apps, and guide sign-in or scope upgrades.
+- **`setup-23pass`** — Verify MCP OAuth 2.1 connectivity (`whoami`), inspect workspace plan/sites/Identity/Login apps, and guide sign-in or scope upgrades.
+- **`integrate-23pass-identity`** — Create and integrate **23Pass Identity** Verification Sessions (`list_identity_sessions`, `create_identity_session`, `get_identity_quickstart`) with hosted/modal AU Photo ID + 3D Selfie, Age 18+/custom checks, APRA Bank + ID Strong 3FA, signed `X-23Pass-Signature` (`HMAC-SHA256`) webhooks, APP 9 zero-storage reports, and planned optional DVS hooks across `@23pass/node`, `@23pass/js`, and `pass23` Python.
 - **`integrate-23pass-login`** — Create and integrate **23Pass Login** (`"Continue with 23Pass"` OIDC + PKCE `S256`) and **Native OIDC 3FA Provider** apps (`list_oidc_clients`, `create_oidc_client`, `get_login_quickstart`) across Auth.js/NextAuth, `@23pass/node`, `@23pass/js`, `pass23` Python, `23pass-guard` WordPress, and enterprise IdPs (Entra ID EAM, Okta, Auth0, Cognito, Clerk, Cloudflare Access, Tailscale, Keycloak).
 - **`onboard-site`** — Inspect a repository's routes, run `precheck_domain` discovery, onboard a website in `monitor` mode with selective `protected_routes`, Strict Mode / AU Fast-Path, and safe `bypass_paths` (zero DNS changes), and install the official SDK.
 - **`integrate-23pass-sdk`** — Install and wire official 23Pass Route Guard middleware (`@23pass/node`, `pass23`, `23pass-guard`), `23pass-authd` proxy sidecar (NGINX/Traefik/Caddy/Envoy), native iOS/Android system-browser flows, or Action Widget (`@23pass/js` / `auth.23pass.com/sdk.js`) reading `PASS23_SECRET_KEY` strictly from environment variables.
