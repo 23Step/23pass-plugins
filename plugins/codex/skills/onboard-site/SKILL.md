@@ -1,6 +1,6 @@
 ---
 name: onboard-site
-description: End-to-end zero-DNS onboarding for a website on 23Pass — inspect repo routes, discover public links, configure selective route protection in Monitor Mode, and install the official Route Guard, Proxy Sidecar, or Action Widget SDK via package manager.
+description: End-to-end zero-DNS onboarding for a website on 23Pass — inspect repo routes, discover public links, configure selective route protection (including 4FA hardware key & age checks) in Monitor Mode, and install the official Route Guard, Proxy Sidecar, or Action Widget SDK via package manager.
 ---
 
 # Onboard a Website to 23Pass
@@ -19,7 +19,7 @@ Use this skill when the user wants to protect a website, app, API, or subdomain 
    - Start with `mode: "monitor"` so zero live traffic is disrupted while the SDK and route rules are validated.
    - Prefer `route_strategy: "protect_listed"` with explicit `protected_routes` and method-aware `unauth_action` (`"auto"`, `"redirect"` for GET pages, `"json_401"` for POST/XHR APIs).
    - Use `gate_policy: "foreign_only"` for Australian residential fast-path, or `"all_traffic"` (**Strict Mode**) on high-value staff/admin portals (per-route overrides supported).
-   - Choose `min_identity_strength` (`"lite"` SMS/Bank, `"standard"` +ID & 3D Selfie, or `"strong"` 3-factor SMS + APRA Bank + ID on Business+) and `session_ttl_days` (default `30` days with instant geo-jump revocation, or `0` for action-only browser-session step-up).
+   - Choose `min_identity_strength` (`"lite"` SMS/Bank, `"standard"` +ID & 3D Selfie, or `"strong"` 3-factor SMS + APRA Bank + ID on Business+), optional `require_hardware_key: true` (FIDO2 / AAL3 / 4FA) site-wide or per-route, optional `min_age` + `age_require_id` (18+ / custom age gates with zero stored DOBs), and `session_ttl_days` (default `30` days with instant geo-jump revocation, or `0` for action-only browser-session step-up).
    - Set a tenant-owned `fallback_url` and `fallback_label` when the user has a customer support or existing-account fallback channel.
 5. **Install the official SDK or Proxy Sidecar**:
    - Call `get_sdk_quickstart(hostname, language=<detected>)` and follow `integrate-23pass-sdk` to install via the project's package manager (or `23pass-authd` container) and configure `PASS23_SITE_KEY` + `PASS23_SECRET_KEY` via environment variables.

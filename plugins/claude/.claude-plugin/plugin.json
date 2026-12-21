@@ -1,16 +1,16 @@
 {
   "name": "23pass",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Manage 23Pass zero-DNS Australian identity websites, 23Pass Login (Continue with 23Pass OIDC + PKCE), OIDC 3FA apps, selective route policies, SDK & proxy sidecar quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
   "author": {
     "name": "23Pass",
     "url": "https://23pass.com.au"
   },
   "homepage": "https://23pass.com.au",
-  "documentationUrl": "https://23pass.com.au/faq",
+  "documentationUrl": "https://23pass.com.au/docs",
   "supportUrl": "https://github.com/23Step/23pass-plugins/issues",
-  "privacyPolicyUrl": "https://23pass.com.au/faq#privacy",
-  "termsOfServiceUrl": "https://23pass.com.au/faq#terms",
+  "privacyPolicyUrl": "https://23pass.com.au/privacy",
+  "termsOfServiceUrl": "https://23pass.com.au/terms",
   "icon": "./assets/icon.png",
   "repository": "https://github.com/23Step/23pass-plugins",
   "license": "MIT",

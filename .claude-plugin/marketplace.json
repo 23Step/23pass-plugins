@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official 23Pass pure-MCP plugin and agentic support skills for zero-DNS Australian identity SDK onboarding, route protection, 23Pass SDK integration, and diagnostics (zero hooks, zero local binaries).",
-    "version": "2.2.0"
+    "version": "2.3.0"
   },
   "plugins": [
     {
       "name": "23pass",
       "source": "./plugins/claude",
       "description": "Manage 23Pass zero-DNS Australian identity websites, 23Pass Login (Continue with 23Pass OIDC + PKCE), OIDC 3FA apps, selective route policies, SDK & proxy sidecar quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "author": {
         "name": "23Pass",
         "url": "https://23pass.com.au"

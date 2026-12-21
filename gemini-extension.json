@@ -1,6 +1,6 @@
 {
   "name": "23pass",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Manage 23Pass zero-DNS Australian identity websites, 23Pass Login (Continue with 23Pass OIDC + PKCE), OIDC 3FA apps, selective route policies, SDK & proxy sidecar quickstarts, audit logs, and grounded agentic support via OAuth 2.1 MCP.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
