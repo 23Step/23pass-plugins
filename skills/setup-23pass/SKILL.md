@@ -18,7 +18,7 @@ Use this skill when the user asks to connect, verify, or troubleshoot their 23Pa
    - Adding programmable Australian verification sessions & signed webhooks → use the `integrate-23pass-identity` skill.
    - Adding passwordless `"Continue with 23Pass"` sign-in or Native OIDC 3FA / 4FA to an app/IdP → use the `integrate-23pass-login` skill.
    - Onboarding a new website or subdomain (zero DNS changes) → use the `onboard-site` skill.
-   - Installing Route Guard middleware, `23pass-authd` proxy sidecar, mobile system-browser flow, or Action Widget + `/api/v1/verify` → use the `integrate-23pass-sdk` skill.
+   - Installing Site Guard (Route Guard middleware, `23pass-authd` proxy sidecar, mobile system-browser flow, or Action Guard + `/api/v1/verify`) → use the `integrate-23pass-sdk` skill.
    - Auditing Monitor Mode digests before switching to `enforce` → use the `audit-route-protection` skill.
    - Questions on 23Pass Identity, 23Pass Login, 23Pass Verify, 23Pass Vault, Australian Privacy Principles (APP), age checks (18+), 4FA hardware keys, PQC `ML-DSA-87`, flat-rate pricing, or debugging 302/401 responses → use the `23pass-support` skill.
 

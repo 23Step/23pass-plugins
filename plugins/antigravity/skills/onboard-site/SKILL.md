@@ -1,6 +1,6 @@
 ---
 name: onboard-site
-description: End-to-end zero-DNS onboarding for a website on 23Pass — inspect repo routes, discover public links, configure selective route protection (including 4FA hardware key & age checks) in Monitor Mode, and install the official Route Guard, Proxy Sidecar, or Action Widget SDK via package manager.
+description: End-to-end zero-DNS onboarding for a Site Guard website on 23Pass — inspect repo routes, discover public links, configure selective route protection (including 4FA hardware key & age checks) in Monitor Mode, and install the official Route Guard, Proxy Sidecar, or Action Guard SDK via package manager.
 ---
 
 # Onboard a Website to 23Pass

@@ -27,4 +27,4 @@ Use this skill when reviewing a protected site's traffic impact, tuning `protect
 ## Safety
 
 - Never flip a live site from `monitor` to `enforce`, or delete a site via `delete_site`, without explicit user confirmation.
-- Before calling `delete_site`, remind the user to remove Route Guard / Action Widget from their codebase first so fail-closed middleware does not return HTTP 503 (`23pass_policy_unavailable`). `delete_site` requires exact `confirm_hostname` matching.
+- Before calling `delete_site`, remind the user to remove Site Guard (Route Guard / Action Guard) from their codebase first so fail-closed middleware does not return HTTP 503 (`23pass_policy_unavailable`). `delete_site` requires exact `confirm_hostname` matching.

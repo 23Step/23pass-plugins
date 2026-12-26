@@ -13,6 +13,6 @@
   "suggestedPrompts": [
     "Inspect my 23Pass workspace sites, 23Pass Login apps, and Monitor Mode readiness",
     "Create a 23Pass Login (Continue with 23Pass) app and wire OIDC + PKCE into this repo",
-    "Onboard this project's domain and wire 23Pass Route Guard, 23pass-authd, or Action Widget using env vars"
+    "Onboard this project's domain and wire 23Pass Site Guard (Route Guard, 23pass-authd, or Action Guard) using env vars"
   ]
 }
