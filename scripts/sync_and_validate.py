@@ -71,7 +71,11 @@ ANTIGRAVITY_ALLOWED_FIELDS = {
 }
 
 EXPECTED_MCP_URL = "https://mcp.23pass.com.au/mcp"
-SECRET_PATTERN = re.compile(r"\bp23(?:o|or|oc)_(?!REPLACE_WITH_|test_|mock_)[A-Za-z0-9_-]{16,}\b")
+SECRET_PATTERN = re.compile(
+    r"\b(?:p23(?:o|or|oc)_(?!REPLACE_WITH_|test_|mock_)[A-Za-z0-9_-]{16,}|"
+    r"sk_live_(?!YOUR_|REPLACE_WITH_|test_|mock_)[A-Za-z0-9_-]{16,}|"
+    r"whsec_23p_(?!YOUR_|REPLACE_WITH_|test_|mock_)[A-Za-z0-9_-]{16,})\b"
+)
 KEBAB_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
@@ -134,6 +138,8 @@ def check_no_hooks_anywhere(errors: list[str]) -> None:
 
 
 def check_no_secrets_or_dev_urls(errors: list[str]) -> None:
+    if not (ROOT / "SECURITY.md").is_file():
+        errors.append("Missing required SECURITY.md at repository root")
     for p in ROOT.rglob("*"):
         if ".git" in p.parts or "__pycache__" in p.parts or not p.is_file():
             continue

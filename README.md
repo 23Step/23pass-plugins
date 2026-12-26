@@ -1,6 +1,6 @@
 # 23Pass Official Agent Plugins & Skills (`23pass-plugins`)
 
-Official pure-MCP extensions and agentic support skills for **[23Pass](https://23pass.com.au)** — **23Pass Identity** (Stripe-Identity-style AU Verification Sessions & Webhooks), zero-DNS Australian identity SDKs, **23Pass Login** (`"Continue with 23Pass"` OIDC + PKCE), **OIDC 3FA Provider**, **23Pass Verify**, and **23Pass Vault** — across **Claude Code**, **GitHub Copilot CLI**, **Cursor**, **OpenAI Codex**, **Gemini CLI**, and **Antigravity**.
+Official pure-MCP extensions and agentic support skills for **[23Pass](https://23pass.com.au)** — **23Pass Identity** (Stripe-Identity-style AU & Global Biometric Verification Sessions & Webhooks), **Site Guard** (zero-DNS Route Guard, Proxy Sidecar & Action Guard SDKs), **23Pass Login** (`"Continue with 23Pass"` OIDC + PKCE), **OIDC 3FA Provider**, **Connected Customer Orgs**, and companion **23Verify™** & **23Vault™** support — across **Claude Code**, **GitHub Copilot CLI**, **Cursor**, **OpenAI Codex**, **Gemini CLI**, and **Antigravity**.
 
 This bundle ships zero lifecycle hooks and zero local binaries. Every supported coding agent connects directly over Streamable HTTP to `https://mcp.23pass.com.au/mcp` using **native MCP OAuth 2.1** (RFC 9728 Protected Resource Metadata, RFC 8414 Authorization Server Metadata on `https://app.23pass.com.au`, mandatory PKCE `S256`, RFC 8707 audience binding, Client ID Metadata Documents, and constrained RFC 7591 Dynamic Client Registration).
 
@@ -36,7 +36,7 @@ Synced identically across all 6 harnesses via [`shared/skills/`](shared/skills/)
 - **`onboard-site`** — Inspect a repository's routes, run `precheck_domain` discovery, onboard a website in `monitor` mode with selective `protected_routes`, Strict Mode / AU Fast-Path, and safe `bypass_paths` (zero DNS changes), and install the official SDK.
 - **`integrate-23pass-sdk`** — Install and wire official 23Pass **Site Guard** SDKs: Route Guard middleware (`@23pass/node`, `pass23`, `23pass-guard`), `23pass-authd` proxy sidecar (NGINX/Traefik/Caddy/Envoy), native iOS/Android system-browser flows, or Action Guard (`@23pass/js` / `auth.23pass.com/sdk.js` + `POST /api/v1/verify`) reading `PASS23_SECRET_KEY` strictly from environment variables.
 - **`audit-route-protection`** — Verify live SDK wiring (`check_site_integration`), review Monitor Mode impact digests (`get_monitor_summary`), audit logs (`query_audit_logs`), and route policies before safely cutting over to `enforce` mode.
-- **`23pass-support`** — Grounded agentic support & troubleshooting backed by `search_23pass_docs`, `get_plans_and_pricing`, `get_site`, `list_oidc_clients`, and `query_audit_logs` (Website Protection, 23Pass Login, OIDC 3FA, Verify, Vault, age checks 18+, APP privacy, PQC `ML-DSA-87`, flat-rate unlimited-checks pricing, and live diagnostics).
+- **`23pass-support`** — Grounded agentic support & troubleshooting backed by `search_23pass_docs`, `get_plans_and_pricing`, `get_site`, `list_oidc_clients`, and `query_audit_logs` (Site Guard, 23Pass Identity, Global Biometric Passports, Country/Email Filters, 23Pass Login, OIDC 3FA, Connected Customer Orgs, standalone 23Verify™ & 23Vault™, age checks 18+, APP privacy, PQC `ML-DSA-87`, AUD hybrid onboarding pools, and live diagnostics).
 
 ## Development & Validation
 
