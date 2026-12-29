@@ -18,7 +18,7 @@ Use this skill when the user wants to add passwordless Australian or global biom
      - Exact allowed HTTPS (or localhost) `redirect_uris`.
      - `min_identity_strength`: `"lite"` (AU SMS/Bank), `"standard"` (+ID & 3D Selfie), or `"strong"` (3-factor SMS + APRA Bank + ID, Business+).
      - `require_hardware_key`: `true` to require a verified Physical Security Key (FIDO2 USB/NFC — AAL3 / 4FA).
-     - Optional Global Biometric & policy filters: `allow_biometric` (global ICAO TD3 passports), `biometric_only`, `allowed_countries`, and `email_filter` (domain/disposable email rules).
+     - Optional Global Biometric & policy filters: `allow_biometric` (global ICAO TD3 passports), `biometric_only`, `allowed_countries` (document issuing countries), `allowed_physical_countries` (physical IP countries), and `email_filter` (domain/disposable email rules).
      - Optional `brand_logo_url` (HTTPS logo URL) and `brand_message` for the hosted consent & verification screen.
      - `require_pkce: true` (mandatory `S256`).
      - `is_public_client: true` for browser SPAs or native mobile apps (no `client_secret`), or `false` for confidential server apps.
@@ -26,10 +26,10 @@ Use this skill when the user wants to add passwordless Australian or global biom
 3. **Fetch stack-tailored snippets**:
    - Call `get_login_quickstart(client_id=<p23oidc_...>, stack=<nextauth|node|browser|python|wordpress|html|discovery>)`.
    - Use official SDK helpers where available:
-     - **Node.js / Next.js / Express / Hono / Cloudflare Workers (`@23pass/node` >= 2.6.0):** `createPass23LoginRequest({ ..., scope: 'openid profile email pass23:assurance', requireHardwareKey })`, `exchangePass23LoginCode({ ..., requireHardwareKey })`, `verifyPass23LoginIdToken()` (cached classical `RS256` JWKS verification with key-rotation retry), and `fetchPass23LoginUserInfo()`.
-     - **Browser / SPA (`@23pass/js` >= 2.4.0):** `create23PassLoginRequest({ ..., requireHardwareKey })` / `generate23PassPkcePair()`.
-     - **Python (`pass23` >= 2.5.0):** `create_login_request(..., require_hardware_key=...)`, `exchange_login_code(..., require_hardware_key=...)`, and `fetch_login_userinfo()`.
-     - **WordPress (`23pass-guard` >= 2.5.0):** `[pass23_login_button]` shortcode plus `pass23_generate_pkce_pair()`, `pass23_build_login_url()`, and `pass23_exchange_login_code()` (supports `require_hardware_key` and `email` scope).
+     - **Node.js / Next.js / Express / Hono / Cloudflare Workers (`@23pass/node` >= 2.7.0):** `createPass23LoginRequest({ ..., scope: 'openid profile email pass23:assurance', requireHardwareKey })`, `exchangePass23LoginCode({ ..., requireHardwareKey })`, `verifyPass23LoginIdToken()` (cached classical `RS256` JWKS verification with key-rotation retry), and `fetchPass23LoginUserInfo()`.
+     - **Browser / SPA (`@23pass/js` >= 2.5.0):** `create23PassLoginRequest({ ..., requireHardwareKey })` / `generate23PassPkcePair()`.
+     - **Python (`pass23` >= 2.6.0):** `create_login_request(..., require_hardware_key=...)`, `exchange_login_code(..., require_hardware_key=...)`, and `fetch_login_userinfo()`.
+     - **WordPress (`23pass-guard` >= 2.6.0):** `[pass23_login_button]` shortcode plus `pass23_generate_pkce_pair()`, `pass23_build_login_url()`, and `pass23_exchange_login_code()` (supports `require_hardware_key` and `email` scope).
      - **Auth.js / NextAuth v5 or standard OIDC libraries:** Point issuer to `https://auth.23pass.com`, enable `pkce`, `state`, and `nonce`, request `scope: "openid profile pass23:assurance"` (or add `email` for verified `email` / `email_verified` claims), pass `acr_values: "urn:23pass:strength:<lite|standard|strong>"` (append `:hwk` or use `urn:23pass:aal:3` for 4FA hardware key), and pass `prompt=login` when forcing fresh re-authentication.
 4. **Verify claims & key users safely**:
    - Always verify CSRF `state` (constant-time comparison), OIDC `nonce`, `iss === "https://auth.23pass.com"`, `aud === client_id`, `kyc_verified === true`, `kyc_strength`, and (when required) `hardware_key_verified === true`. Strong bank-verified claims may also include `records_match_status` (Confirmation of Payee).

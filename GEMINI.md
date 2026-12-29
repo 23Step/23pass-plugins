@@ -9,7 +9,7 @@ You have access to the `23pass` MCP server (`https://mcp.23pass.com.au/mcp`) ove
 3. For website protection (**Site Guard**), drill into one site with `get_site`, `check_site_integration`, `get_monitor_summary`, `get_sdk_quickstart`, or `query_audit_logs`.
 4. For **23Pass Login** (`"Continue with 23Pass"`, optional `email` scope, Global Biometric/Country/Email filters, 4FA `:hwk`) or **OIDC 3FA**, use `list_oidc_clients`, `create_oidc_client`, `update_oidc_client`, and `get_login_quickstart` pointing to `https://auth.23pass.com/.well-known/openid-configuration`.
 5. Ground product, privacy (Australian Privacy Principles & org-scoped pairwise subjects), age checks (18+), 4FA hardware keys, Post-Quantum `ML-DSA-87`, standalone **23Verify™** / **23Vault™** (`verifyPass23WebhookSignature`), and AUD hybrid onboarding pool pricing questions in `search_23pass_docs` and `get_plans_and_pricing`.
-6. When onboarding a new site, run `precheck_domain`, create the site in `monitor` mode first (defaults `fail_open: true` until Enforce), install the official package-manager SDK (`@23pass/node >= 2.6.0`, `@23pass/js >= 2.4.0`, `pass23 >= 2.5.0`, `23pass-guard >= 2.5.0`, or `23pass-authd >= 2.6.0`) reading `PASS23_SECRET_KEY` from environment variables, and confirm with the user before enabling `enforce` mode.
+6. When onboarding a new site, run `precheck_domain`, create the site in `monitor` mode first (defaults `fail_open: true` until Enforce), install the official package-manager SDK (`@23pass/node >= 2.7.0`, `@23pass/js >= 2.5.0`, `pass23 >= 2.6.0`, `23pass-guard >= 2.6.0`, or `23pass-authd >= 2.7.0`) reading `PASS23_SECRET_KEY` from environment variables, and confirm with the user before enabling `enforce` mode.
 
 ## Safety
 
