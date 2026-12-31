@@ -38,6 +38,18 @@ Synced identically across all 6 harnesses via [`shared/skills/`](shared/skills/)
 - **`audit-route-protection`** — Verify live SDK wiring (`check_site_integration`), review Monitor Mode impact digests (`get_monitor_summary`), audit logs (`query_audit_logs`), and route policies before safely cutting over to `enforce` mode.
 - **`23pass-support`** — Grounded agentic support & troubleshooting backed by `search_23pass_docs`, `get_plans_and_pricing`, `get_site`, `list_oidc_clients`, and `query_audit_logs` (Site Guard, 23Pass Identity, Global Biometric Passports, Country/Email Filters, 23Pass Login, OIDC 3FA, Connected Customer Orgs, standalone 23Verify™ & 23Vault™, age checks 18+, APP privacy, PQC `ML-DSA-87`, AUD hybrid onboarding pools, and live diagnostics).
 
+## Official MCP Registry (`server.json`)
+
+This repository includes an official [Model Context Protocol Registry](https://registry.modelcontextprotocol.io) manifest ([`server.json`](server.json)) under namespace `io.github.23Step/23pass`, advertising the remote Streamable HTTP endpoint `https://mcp.23pass.com.au/mcp` and linking to [23Pass](https://23pass.com.au/) and [Developer Docs](https://23pass.com.au/docs/).
+
+To publish updates to the Official MCP Registry:
+
+```bash
+mcp-publisher validate
+mcp-publisher login github
+mcp-publisher publish
+```
+
 ## Development & Validation
 
 Sync shared skills and logos across all 6 bundles and validate every manifest:

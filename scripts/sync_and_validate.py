@@ -382,6 +382,39 @@ def validate_antigravity(errors: list[str]) -> None:
         errors.append("Antigravity rules/AGENTS.md must be plain markdown without YAML frontmatter")
 
 
+def validate_mcp_registry_manifest(errors: list[str]) -> None:
+    manifest = load_json(ROOT / "server.json", errors)
+    if not isinstance(manifest, dict):
+        return
+    if manifest.get("$schema") != "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json":
+        errors.append("server.json must declare official 2025-12-11 MCP Registry $schema")
+    if manifest.get("name") != "io.github.23Step/23pass":
+        errors.append("server.json name must be io.github.23Step/23pass")
+    desc = manifest.get("description")
+    if not isinstance(desc, str) or not (1 <= len(desc) <= 100):
+        errors.append("server.json description must be 1..100 characters per MCP Registry schema")
+    if manifest.get("websiteUrl") != "https://23pass.com.au/":
+        errors.append("server.json websiteUrl must be canonical https://23pass.com.au/")
+    version = manifest.get("version")
+    if not isinstance(version, str) or not re.match(r"^\d+\.\d+\.\d+$", version):
+        errors.append("server.json version must be strict semver (X.Y.Z)")
+    repo = manifest.get("repository")
+    if not isinstance(repo, dict) or repo.get("url") != "https://github.com/23Step/23pass-plugins" or repo.get("source") != "github":
+        errors.append("server.json repository must point to https://github.com/23Step/23pass-plugins (github)")
+    remotes = manifest.get("remotes")
+    if not isinstance(remotes, list) or not any(
+        isinstance(r, dict) and r.get("type") == "streamable-http" and r.get("url") == EXPECTED_MCP_URL
+        for r in remotes
+    ):
+        errors.append(f"server.json remotes must declare streamable-http url {EXPECTED_MCP_URL}")
+    icons = manifest.get("icons")
+    if isinstance(icons, list):
+        for icon in icons:
+            src = icon.get("src") if isinstance(icon, dict) else None
+            if not isinstance(src, str) or not src.startswith("https://23pass.com.au/"):
+                errors.append("server.json icon src must be an HTTPS URL on https://23pass.com.au/")
+
+
 def validate_python_syntax(errors: list[str]) -> None:
     try:
         py_compile.compile(str(Path(__file__).resolve()), doraise=True)
@@ -408,6 +441,7 @@ def main() -> int:
     validate_codex(errors)
     validate_gemini(errors)
     validate_antigravity(errors)
+    validate_mcp_registry_manifest(errors)
     validate_python_syntax(errors)
 
     if errors:
