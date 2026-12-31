@@ -60,6 +60,20 @@ class Test23PassPlugins(unittest.TestCase):
                 cur = cur[k]
             self.assertEqual(cur, expected, f"Unexpected MCP URL in {path}")
 
+    def test_official_mcp_registry_server_json_valid(self) -> None:
+        server_json = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
+        self.assertEqual(
+            server_json["$schema"],
+            "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+        )
+        self.assertEqual(server_json["name"], "io.github.23Step/23pass")
+        self.assertLessEqual(len(server_json["description"]), 100)
+        self.assertEqual(server_json["websiteUrl"], "https://23pass.com.au/")
+        self.assertEqual(
+            server_json["remotes"],
+            [{"type": "streamable-http", "url": "https://mcp.23pass.com.au/mcp"}],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
